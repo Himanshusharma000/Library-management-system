@@ -1,47 +1,52 @@
-# 📚 LIBTrack — Library Management System
+# LIBTrack — Library Management System
 
-A Python + SQLite command-line application for managing books, members and issue/return workflows with persistent relational data.
+A Python command-line application using SQLite to manage books, members and issue/return history. The database layer is separated from the menu so the core workflows can be tested independently.
 
-## ✨ Features
+## Features
 
-- Add and view books
-- Register and view members
-- Issue and return books
-- Track active issues and issue history
-- Persistent SQLite database
-- Input validation for common workflows
+- Add and list books and members
+- Issue an available book to a registered member
+- Prevent issuing a book that is already issued
+- Return an active loan and restore book availability
+- View joined issue/return history
+- Validate required fields and referenced book/member IDs
+- Persist records in a local SQLite database
 
-## 🛠️ Tech Stack
+## Tech Stack
 
-`Python` `SQLite` `SQL` `Database Management`
+Python 3.10+ · SQLite · SQL · unittest
 
-## 🚀 Run Locally
+## Run
 
 ```bash
 python "project python.py"
 ```
 
-The application creates the local SQLite database when required.
+The application creates `library.db` beside the Python files. This database is local runtime data and should not be committed.
 
-## 📁 Project Structure
+## Run Automated Tests
+
+```bash
+python -m unittest -v
+```
+
+The tests use temporary databases and do not modify your personal library database.
+
+## Project Structure
 
 ```text
 Library-management-system/
-├── project python.py     # Application entry point
-└── README.md             # Documentation
+├── library_manager.py       # SQLite operations and CLI
+├── project python.py        # Backward-compatible entry point
+├── test_library_manager.py  # Automated database tests
+├── TESTING.md
+└── README.md
 ```
 
-> `library.db` is runtime data and should remain local rather than being committed to the repository.
+## What This Demonstrates
 
-## 🧠 What This Demonstrates
+CRUD operations, relational data modelling, SQL joins, referential checks, transaction handling, input validation, modular Python design and unit testing.
 
-- CRUD-style application logic
-- Relational database design
-- SQL queries and joins
-- Issue/return state management
-- Python functions and validation
-- Persistent local storage
+## Scope and Limitations
 
-## 🎯 Portfolio Value
-
-A compact database-focused project demonstrating how Python can power a complete command-line application around a relational data model.
+This is a local single-user CLI prototype. It does not include a web interface, login system, cloud database, fine calculation or concurrent multi-user access.
