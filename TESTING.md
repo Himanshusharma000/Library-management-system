@@ -1,36 +1,35 @@
-# LIBTrack — Test Plan and Known Limitations
+# LIBTrack — Test Plan
 
-## Current implementation inspected
+## Automated tests
 
-The current entry point is `project python.py`. It uses Python's `sqlite3` module and provides a command-line menu for adding/viewing books and members, issuing/returning books, and viewing issue history.
-
-## Run
+Run:
 
 ```bash
-python3 "project python.py"
+python -m unittest -v
 ```
 
-The program creates `library.db` in the current working directory.
+The test suite uses a temporary SQLite database and covers:
 
-## Manual acceptance checks
+- Creating and listing books and members
+- Rejecting blank book/member names
+- Issuing an available book
+- Preventing a second active issue for the same book
+- Rejecting unknown book and member IDs
+- Returning a book and recording its return date
+- Rejecting a return when no active loan exists
 
-1. Add a book and confirm it appears in View Books.
-2. Add a member and confirm it appears in View Members.
-3. Issue an available book to a valid member.
-4. Attempt to issue the same book again.
-5. Return an issued book.
-6. Attempt to return a book that is not currently issued.
-7. View issue history before and after a return.
-8. Exit and restart the application; confirm the database persists.
+## Manual CLI checks
 
-## Limitations identified in the inspected source
+1. Run `python "project python.py"`.
+2. Add a book and a member.
+3. Issue the book to that member.
+4. Try to issue it again; the application should reject the request.
+5. Return the book and view the issue history.
+6. Restart the application and confirm that the records persist.
 
-- The database connection is created at module import time.
-- Foreign-key enforcement is not enabled explicitly.
-- Member existence and blank input validation need stronger checks.
-- Database operations and user interaction are tightly coupled, which makes automated tests difficult.
-- The application is a local CLI prototype; it has no web interface or multi-user authentication.
+## Known boundaries
 
-## Next development milestones
-
-Separate database operations from the menu, add schema constraints and foreign-key checks, validate inputs, use transactions for issue/return operations, and add automated unit tests.
+- The app is a local single-user command-line prototype.
+- It does not provide authentication, network access, or concurrent multi-user operation.
+- Phone numbers are optional contact text and are not validated against a country-specific format.
+- Existing databases created by an earlier version are reused; back up `library.db` before schema changes.
